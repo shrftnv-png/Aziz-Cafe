@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aziz Cafe — 50 sahifalik platforma</title>
+<meta name="description" content="Aziz Cafe: 50 sahifalik menyu, savatcha, stol tanlash, buyurtmalar tarixi va ofitsiantni chaqirish veb-ilovasi.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8fc;--surface:#ffffff;--ink:#10224a;--muted:#546a96;
+  --blue:#1745a8;--blue-light:#eef3fd;--sun:#f4b12b;--line:#c5d3ea;
+  --ok:#126639;--ok-bg:#e6f5ed;--danger:#b42318;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#091022;--surface:#101b38;--ink:#eef3fd;--muted:#8fa1c6;
+    --blue:#255ecd;--blue-light:#152449;--sun:#f6b93b;--line:#1e2d53;
+    --ok:#52d18b;--ok-bg:#0d281a;--danger:#f97066;
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#091022;--surface:#101b38;--ink:#eef3fd;--muted:#8fa1c6;
+  --blue:#255ecd;--blue-light:#152449;--sun:#f6b93b;--line:#1e2d53;
+  --ok:#52d18b;--ok-bg:#0d281a;--danger:#f97066;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 16px/1.6 Onest,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
+}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}
+header{
+  background:
+    radial-gradient(circle at 85% 15%,rgba(244,177,43,.22),transparent 42%),
+    var(--blue) radial-gradient(circle at 50% 50%,transparent 18px,#ffffff1f 19px 21px,transparent 22px) 0 0/56px 56px;
+  color:#fff;padding:20px 0 34px;border-bottom:3px solid var(--sun);
+}
+nav{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:22px}
+nav b{font-family:Unbounded,sans-serif;color:var(--sun);margin-right:auto;font-size:1.1rem}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn,button{
+  font:600 .94rem/1 Onest,system-ui,sans-serif;border:0;border-radius:40px;
+  padding:11px 18px;background:var(--sun);color:#10224a;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+button.ghost,a.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.theme-btn{padding:8px 14px;font-size:.85rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:.88rem}
+main{padding-top:24px;display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.page-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.page-head-left{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.svg-avatar{width:92px;height:92px;border-radius:16px;overflow:hidden;border:2px solid var(--sun);flex-shrink:0;background:#1745a8}
+.pager{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pager button[disabled]{opacity:.45;cursor:not-allowed}
+.grid-2{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:820px){.grid-2{grid-template-columns:1.45fr 1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 15px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+ul.menu-list,ul.cart-list,ul.log-list{list-style:none;display:grid;gap:10px}
+ul.menu-list li,ul.cart-list li,ul.log-list li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+}
+.qty-ctrl{display:inline-flex;align-items:center;gap:6px}
+.qty-ctrl button{width:28px;height:28px;padding:0;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.pages-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;margin-top:14px}
+.page-link{
+  display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:.9rem;
+}
+.page-link.active{border-color:var(--blue);background:var(--blue-light);font-weight:600}
+.page-link small{color:var(--muted);font-size:.78rem}
+form.booking{display:grid;gap:12px}
+input,select,textarea{
+  font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);width:100%;
+}
+.status{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:600}
+.status:empty{display:none}
+.cart-bar{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);
+  width:min(1000px,calc(100% - 28px));background:#10224a;color:#fff;border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:40;
+}
+.cart-bar.hidden{display:none}
+.overlay{display:none;position:fixed;inset:0;z-index:60;background:rgba(10,22,74,.92);padding:20px;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.overlay-box{background:var(--surface);color:var(--ink);max-width:480px;width:100%;border-radius:24px;padding:26px;text-align:center;display:grid;gap:14px}
+footer{padding:32px 0 16px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Asosiy navigatsiya">
+      <b>Aziz Cafe</b>
+      <a href="#/page/1">Bosh sahifa</a>
+      <a href="#/page/2">Menyu</a>
+      <a href="#/page/17">Savatcha</a>
+      <a href="#/page/18">Stol</a>
+      <a href="#/page/50">Aloqa</a>
+      <button type="button" class="theme-btn ghost" id="theme-toggle">Mavzu</button>
+    </nav>
+    <h1 id="hero-title">Sahifa 1/50 — Bosh sahifa</h1>
+    <div class="hero-meta">
+      <span class="pill" id="hero-cat">Asosiy</span>
+      <span class="pill" id="hero-url">#/page/1</span>
+      <span class="pill" id="hero-meta1">Har kuni 08:00–22:00</span>
+      <span class="pill" id="hero-meta2">Andijon · Markaz</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card page-head">
+    <div class="page-head-left">
+      <div class="svg-avatar"><svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Milliy kiyimdagi ofitsiant Assalomu alaykum deb turibdi">
+  <rect width="240" height="240" rx="20" fill="#1745a8"/>
+  <circle cx="120" cy="120" r="96" fill="#0f317a" opacity="0.55"/>
+  <rect x="44" y="14" width="152" height="36" rx="18" fill="#f4b12b"/>
+  <path d="M112 49h16l-8 12z" fill="#f4b12b"/>
+  <text x="120" y="37" text-anchor="middle" font-family="Onest, system-ui, sans-serif" font-size="14" font-weight="700" fill="#10224a">Assalomu alaykum!</text>
+  <path d="M58 240v-52q0-48 62-48t62 48v52z" fill="#0c1e4a"/>
+  <path d="M98 140l22 54 22-54z" fill="#ffffff"/>
+  <path d="M98 140c-6 18-8 38-8 60h14c0-20 4-38 10-50zm44 0c6 18 8 38 8 60h-14c0-20-4-38-10-50z" fill="#f4b12b"/>
+  <rect x="74" y="200" width="92" height="16" rx="8" fill="#c8374b"/>
+  <path d="M84 200l12 16M104 200l12 16M124 200l12 16M144 200l12 16" stroke="#f4b12b" stroke-width="2"/>
+  <circle cx="120" cy="106" r="32" fill="#e8b48c"/>
+  <path d="M88 98q4-28 32-28t32 28z" fill="#141824"/>
+  <path d="M94 92q26-10 52 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="109" cy="106" r="3" fill="#2a1b14"/>
+  <circle cx="131" cy="106" r="3" fill="#2a1b14"/>
+  <path d="M108 119q12 11 24 0" fill="none" stroke="#2a1b14" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="114" cy="166" rx="13" ry="9" transform="rotate(-18 114 166)" fill="#e8b48c"/>
+</svg></div>
+      <div>
+        <h2 id="page-title">Bosh sahifa</h2>
+        <p id="page-desc" style="color:var(--muted);max-width:58ch"></p>
+      </div>
+    </div>
+    <div class="pager">
+      <button type="button" class="ghost" style="color:var(--ink);border-color:var(--line)" id="prev-page">← Oldingi</button>
+      <select id="page-jump" aria-label="Sahifani tanlash" style="width:auto"></select>
+      <button type="button" id="next-page">Keyingi →</button>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3>Menyu va buyurtma</h3>
+        <input id="search" type="search" placeholder="Qidirish..." aria-label="Menyudan qidirish" style="max-width:220px">
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <ul class="menu-list" id="menu-list"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Savatcha & Stol</h3>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin:14px 0">
+        <span>Jami:</span>
+        <span id="cart-total">0 so‘m</span>
+      </div>
+      <form class="booking" id="f">
+        <select id="stol" aria-label="Stol">
+          <option value="1-stol (Deraza oldi)">1-stol (Deraza oldi)</option>
+          <option value="3-stol (Markaz)">3-stol (Markaz)</option>
+          <option value="5-stol (Tinch burchak)">5-stol (Tinch burchak)</option>
+          <option value="7-stol (Oilaviy)">7-stol (Oilaviy)</option>
+        </select>
+        <input id="izoh" type="text" placeholder="Izoh (ixtiyoriy)">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="order-btn">Buyurtma yuborish</button>
+          <button type="submit" class="ghost" style="color:var(--ink);border-color:var(--line)">Ofitsiant chaqirish</button>
+          <button type="button" class="ghost" style="color:var(--danger);border-color:var(--line)" id="clear-cart">Tozalash</button>
+        </div>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div style="margin-top:18px">
+        <h3 style="font-size:1rem;margin-bottom:8px">So‘nggi buyurtmalar va chaqiruvlar</h3>
+        <ul class="log-list" id="log-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3>Barcha 50 sahifa xaritasi</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="cat-filters"></div>
+    </div>
+    <div class="pages-index" id="pages-index"></div>
+  </section>
+</main>
+
+<div class="cart-bar hidden" id="cart-bar">
+  <div><strong id="bar-count">0 ta</strong> · <span id="bar-total">0 so‘m</span></div>
+  <a class="btn" href="#/page/17">Savatchaga o‘tish</a>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="overlay-box">
+    <div class="svg-avatar" style="margin:auto;width:110px;height:110px;border-radius:50%"><svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Milliy kiyimdagi ofitsiant Assalomu alaykum deb turibdi">
+  <rect width="240" height="240" rx="20" fill="#1745a8"/>
+  <circle cx="120" cy="120" r="96" fill="#0f317a" opacity="0.55"/>
+  <rect x="44" y="14" width="152" height="36" rx="18" fill="#f4b12b"/>
+  <path d="M112 49h16l-8 12z" fill="#f4b12b"/>
+  <text x="120" y="37" text-anchor="middle" font-family="Onest, system-ui, sans-serif" font-size="14" font-weight="700" fill="#10224a">Assalomu alaykum!</text>
+  <path d="M58 240v-52q0-48 62-48t62 48v52z" fill="#0c1e4a"/>
+  <path d="M98 140l22 54 22-54z" fill="#ffffff"/>
+  <path d="M98 140c-6 18-8 38-8 60h14c0-20 4-38 10-50zm44 0c6 18 8 38 8 60h-14c0-20-4-38-10-50z" fill="#f4b12b"/>
+  <rect x="74" y="200" width="92" height="16" rx="8" fill="#c8374b"/>
+  <path d="M84 200l12 16M104 200l12 16M124 200l12 16M144 200l12 16" stroke="#f4b12b" stroke-width="2"/>
+  <circle cx="120" cy="106" r="32" fill="#e8b48c"/>
+  <path d="M88 98q4-28 32-28t32 28z" fill="#141824"/>
+  <path d="M94 92q26-10 52 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="109" cy="106" r="3" fill="#2a1b14"/>
+  <circle cx="131" cy="106" r="3" fill="#2a1b14"/>
+  <path d="M108 119q12 11 24 0" fill="none" stroke="#2a1b14" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="114" cy="166" rx="13" ry="9" transform="rotate(-18 114 166)" fill="#e8b48c"/>
+</svg></div>
+    <h2 id="ov-title">Assalomu alaykum!</h2>
+    <p id="ov-text" style="color:var(--muted)"></p>
+    <button type="button" id="ov-close">Yopish</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">Aziz Cafe — 50 sahifalik interaktiv veb-ilova. Nom, narx va ish vaqti namunaviy.</div>
+</footer>
+
+<script>
+const PAGES = [{"n": 1, "title": "Bosh sahifa", "cat": "Asosiy", "desc": "Tong qahvaxonasi va milliy restoranning bosh sahifasi.", "meta1": "Har kuni 08:00–22:00", "meta2": "Andijon · Markaz"}, {"n": 2, "title": "Menyu markazi", "cat": "Menyu", "desc": "Barcha kategoriyalar va tezkor qidiruv.", "meta1": "5 ta bo‘lim", "meta2": "29 ta pozitsiya"}, {"n": 3, "title": "Qahva menyusi", "cat": "Menyu", "desc": "Yangi qovurilgan espresso, latte va mualliflik qahvalari.", "meta1": "18k–35k so‘m", "meta2": "Barista stansiyasi"}, {"n": 4, "title": "Choyxona menyusi", "cat": "Menyu", "desc": "Ko‘k, qora, limonli, na’matak va zanjabilli choylar.", "meta1": "12k–22k so‘m", "meta2": "Choynakda damlanadi"}, {"n": 5, "title": "Shirinliklar", "cat": "Menyu", "desc": "Chizkeyk, asalli tort, napoleon va tiramisu.", "meta1": "22k–38k so‘m", "meta2": "Qandolat vitrinasi"}, {"n": 6, "title": "Nonushta kartasi", "cat": "Menyu", "desc": "Ertalabki tuxumli nonushta, syrniki va sendvichlar.", "meta1": "25k–40k so‘m", "meta2": "08:00–12:00"}, {"n": 7, "title": "Salqin ichimliklar", "cat": "Menyu", "desc": "Uy limonadi, smuzi, kokteyl va sharbatlar.", "meta1": "8k–34k so‘m", "meta2": "Muzli bar"}, {"n": 8, "title": "Milliy non va patir", "cat": "Menyu", "desc": "Tandirdan uzilgan issiq non va kaymoq.", "meta1": "10k–26k so‘m", "meta2": "Tandir bo‘limi"}, {"n": 9, "title": "Espresso", "cat": "Taom", "desc": "Klassik 30 ml italyan espressosi.", "meta1": "18 000 so‘m", "meta2": "Qahva"}, {"n": 10, "title": "Kapuchino", "cat": "Taom", "desc": "Baxmal sut ko‘pikli ertalabki kapuchino.", "meta1": "28 000 so‘m", "meta2": "Qahva"}, {"n": 11, "title": "Latte", "cat": "Taom", "desc": "Yumshoq sutli latte — ish va suhbat uchun.", "meta1": "30 000 so‘m", "meta2": "Qahva"}, {"n": 12, "title": "Muzli latte", "cat": "Taom", "desc": "Muz va sovuq sut bilan tayyorlangan latte.", "meta1": "32 000 so‘m", "meta2": "Qahva"}, {"n": 13, "title": "Ko‘k choy", "cat": "Taom", "desc": "Choynakda damlangan xushbo‘y ko‘k choy.", "meta1": "12 000 so‘m", "meta2": "Choy"}, {"n": 14, "title": "Na’matak choyi", "cat": "Taom", "desc": "Vitaminlarga boy tabiiy na’matak damlamasi.", "meta1": "20 000 so‘m", "meta2": "Choy"}, {"n": 15, "title": "Asalli tort", "cat": "Taom", "desc": "Uy uslubida tayyorlangan qatlamli asalli tort.", "meta1": "32 000 so‘m", "meta2": "Shirinlik"}, {"n": 16, "title": "Tuxumli nonushta", "cat": "Taom", "desc": "To‘yimli ertalabki nonushta to‘plami.", "meta1": "40 000 so‘m", "meta2": "Nonushta"}, {"n": 17, "title": "Buyurtma savatchasi", "cat": "Xizmat", "desc": "Tanlangan taomlar, miqdor va jami hisob.", "meta1": "localStorage", "meta2": "Tezkor hisob"}, {"n": 18, "title": "Stolga o‘tirish", "cat": "Xizmat", "desc": "Stol tanlash va izoh qoldirish sahifasi.", "meta1": "1, 3, 5, 7-stol", "meta2": "Zal xizmati"}, {"n": 19, "title": "Ofitsiant chaqiruvi", "cat": "Xizmat", "desc": "Milliy ehtirom bilan xodimni chaqirish.", "meta1": "1 daqiqada", "meta2": "Milliy servis"}, {"n": 20, "title": "Oldindan bron", "cat": "Xizmat", "desc": "Oilaviy yoki ish uchrashuvi uchun stol band qilish.", "meta1": "Bepul bron", "meta2": "Telefon / Sayt"}, {"n": 21, "title": "Yetkazib berish", "cat": "Xizmat", "desc": "Shahar ichida issiq qahva va nonushta yetkazish.", "meta1": "25–40 daqiqa", "meta2": "Kuryer"}, {"n": 22, "title": "Olib ketish (Takeaway)", "cat": "Xizmat", "desc": "Navbatsiz olib ketish buyurtmalari.", "meta1": "10 daqiqa", "meta2": "Deraza #2"}, {"n": 23, "title": "Banket va tadbirlar", "cat": "Xizmat", "desc": "Tug‘ilgan kun va kichik marosimlar.", "meta1": "60 kishigacha", "meta2": "VIP zal"}, {"n": 24, "title": "Katering", "cat": "Xizmat", "desc": "Ofis va konferensiyalar uchun qahva-breyk.", "meta1": "10+ kishi", "meta2": "Sayyor xizmat"}, {"n": 25, "title": "Andijon filiali", "cat": "Filiallar", "desc": "Asosiy ko‘k sopol uslubidagi zal.", "meta1": "08:00–22:00", "meta2": "Andijon"}, {"n": 26, "title": "Toshkent — Yunusobod", "cat": "Filiallar", "desc": "Markaziy qahvaxona va ish burchagi.", "meta1": "08:00–23:00", "meta2": "Toshkent"}, {"n": 27, "title": "Toshkent — Mirobod", "cat": "Filiallar", "desc": "Sokin hovli va oilaviy stollar.", "meta1": "08:00–23:00", "meta2": "Toshkent"}, {"n": 28, "title": "Samarqand filiali", "cat": "Filiallar", "desc": "Registon yo‘nalishidagi milliy choyxona.", "meta1": "08:00–22:00", "meta2": "Samarqand"}, {"n": 29, "title": "Buxoro filiali", "cat": "Filiallar", "desc": "Tarixiy muhitdagi tong qahvaxonasi.", "meta1": "08:00–22:00", "meta2": "Buxoro"}, {"n": 30, "title": "Farg‘ona filiali", "cat": "Filiallar", "desc": "Keng zal va tez Wi-Fi zonasi.", "meta1": "08:00–22:00", "meta2": "Farg‘ona"}, {"n": 31, "title": "Namangan filiali", "cat": "Filiallar", "desc": "Nonushta va shirinliklar studiyasi.", "meta1": "08:00–22:00", "meta2": "Namangan"}, {"n": 32, "title": "Xarita va yo‘nalish", "cat": "Filiallar", "desc": "Manzillar va avtoturargoh ma’lumotlari.", "meta1": "GPS / Koordinata", "meta2": "Parkovka bor"}, {"n": 33, "title": "Biz haqimizda", "cat": "Brend", "desc": "Aziz Cafe tarixi va ko‘k sopol falsafasi.", "meta1": "2024-yildan", "meta2": "Milliy + Modern"}, {"n": 34, "title": "Qahva qovurish sexi", "cat": "Brend", "desc": "Don tanlash, qovurish va sifat nazorati.", "meta1": "100% Arabika", "meta2": "Haftalik qovurish"}, {"n": 35, "title": "Milliy liboslar", "cat": "Brend", "desc": "Xodimlarning do‘ppi, chopon va belbog‘ standarti.", "meta1": "Atlas & Zardo‘zi", "meta2": "Ehtirom kodi"}, {"n": 36, "title": "Sifat va gigiyena", "cat": "Brend", "desc": "Mahsulot tazeligi va oshxona standartlari.", "meta1": "HACCP nazorati", "meta2": "Kundalik tekshiruv"}, {"n": 37, "title": "Jamoa va ustalar", "cat": "Brend", "desc": "Barista, qandolatchi va xizmat ko‘rsatish jamoasi.", "meta1": "24 xodim", "meta2": "Sertifikatlangan"}, {"n": 38, "title": "Aksiya va to‘plamlar", "cat": "Takliflar", "desc": "Ertalabki combo va mavsumiy chegirmalar.", "meta1": "08:00–11:00", "meta2": "-15% ertalab"}, {"n": 39, "title": "Sodiqlik kartasi", "cat": "Takliflar", "desc": "Doimiy mehmonlar uchun bonus tizimi.", "meta1": "5% cashback", "meta2": "Raqamli karta"}, {"n": 40, "title": "Sovg‘a sertifikati", "cat": "Takliflar", "desc": "Yaqinlar uchun raqamli va bosma vaucher.", "meta1": "100k–500k so‘m", "meta2": "Elektron / Qog‘oz"}, {"n": 41, "title": "Ish vaqti va jadval", "cat": "Ma’lumot", "desc": "Har kuni 08:00–22:00 ish tartibi.", "meta1": "Dam olishsiz", "meta2": "Bayramlarda ochiq"}, {"n": 42, "title": "Wi-Fi va ish zonasi", "cat": "Ma’lumot", "desc": "Har stolda rozetka va tinch burchaklar.", "meta1": "200 Mbit/s", "meta2": "Bepul parol"}, {"n": 43, "title": "Allergenlar ma’lumoti", "cat": "Ma’lumot", "desc": "Sut, yong‘oq, glyuten va shakar tarkibi.", "meta1": "Tarkib jadvali", "meta2": "O‘rnini bosish bor"}, {"n": 44, "title": "To‘lov usullari", "cat": "Ma’lumot", "desc": "Naqd, karta va mobil to‘lov qoidalari.", "meta1": "Uzcard / Humo / Visa", "meta2": "QR to‘lov"}, {"n": 45, "title": "Mehmon sharhlari", "cat": "Ma’lumot", "desc": "Tashrif buyuruvchilar fikrlari.", "meta1": "4.9 / 5.0", "meta2": "1 200+ sharh"}, {"n": 46, "title": "Ko‘p beriladigan savollar", "cat": "Ma’lumot", "desc": "Bron, savatcha va menyu bo‘yicha FAQ.", "meta1": "12 savol-javob", "meta2": "Tezkor yordam"}, {"n": 47, "title": "Vakansiyalar", "cat": "Ma’lumot", "desc": "Jamoaga qo‘shilish uchun arizalar.", "meta1": "Barista / Ofitsiant", "meta2": "Ochiq o‘rinlar"}, {"n": 48, "title": "Hamkorlik", "cat": "Ma’lumot", "desc": "Mahalliy fermerlar va yetkazib beruvchilar.", "meta1": "B2B ta’minot", "meta2": "Shartnoma asosida"}, {"n": 49, "title": "Maxfiylik siyosati", "cat": "Huquqiy", "desc": "Ma’lumotlarni saqlash va foydalanish tartibi.", "meta1": "Mahalliy saqlash", "meta2": "v1.0 hujjat"}, {"n": 50, "title": "Aloqa va qo‘llab-quvvatlash", "cat": "Huquqiy", "desc": "Menejer bilan bog‘lanish va murojaat formasi.", "meta1": "24/7 qabul", "meta2": "Murojaat yuborish"}];
+const M = {
+  q: [["Espresso",18],["Amerikano",20],["Kapuchino",28],["Latte",30],["Flet uayt",30],["Raf",35],["Mokka",34],["Muzli latte",32]],
+  c: [["Ko‘k choy",12],["Qora choy",12],["Limonli choy",18],["Na’matak choyi",20],["Yalpizli choy",18],["Zanjabilli choy",22]],
+  s: [["Chizkeyk",35],["Kruassan",22],["Asalli tort",32],["Napoleon",30],["Tiramisu",38],["Shokoladli keks",24]],
+  n: [["Tuxumli nonushta",40],["Syrniki",36],["Sutli bo‘tqa",25],["Pishloqli sendvich",32],["Tovuqli sendvich",38]],
+  i: [["Uy limonadi",25],["Apelsin sharbati",30],["Mevali smuzi",34],["Sutli kokteyl",32],["Mineral suv",8]]
+};
+const TAB_LABELS = {q:"Qahva",c:"Choy",s:"Shirinlik",n:"Nonushta",i:"Ichimliklar"};
+
+let currentPage = 1;
+let currentTab = "q";
+let currentCat = "Barchasi";
+const cart = new Map(JSON.parse(localStorage.getItem("aziz_cart_50") || "[]"));
+let logs = JSON.parse(localStorage.getItem("aziz_logs_50") || "[]");
+
+const fmt = k => `${k.toLocaleString("ru-RU").replace(/,/g," ")} 000 so‘m`;
+const saveCart = () => localStorage.setItem("aziz_cart_50", JSON.stringify([...cart.entries()]));
+const saveLogs = () => localStorage.setItem("aziz_logs_50", JSON.stringify(logs.slice(0, 8)));
+
+function addLog(text) {
+  const time = new Date().toLocaleTimeString("uz-UZ", {hour:"2-digit",minute:"2-digit"});
+  logs = [{time, text}, ...logs].slice(0, 8);
+  saveLogs();
+  renderLogs();
+}
+
+function renderLogs() {
+  document.getElementById("log-list").innerHTML = logs.length
+    ? logs.map(l => `<li><span>${l.text}</span><small style="color:var(--muted)">${l.time}</small></li>`).join("")
+    : `<li style="color:var(--muted)">Hali buyurtma yoki chaqiruv yo‘q</li>`;
+}
+
+function getPageFromHash() {
+  const m = (location.hash || "").match(/#\/page\/(\d+)/);
+  const n = m ? Number(m[1]) : 1;
+  return Math.min(50, Math.max(1, n || 1));
+}
+
+function goPage(n) {
+  currentPage = Math.min(50, Math.max(1, n));
+  location.hash = `#/page/${currentPage}`;
+  renderPageMeta();
+  renderPagesIndex();
+}
+
+function renderPageMeta() {
+  const p = PAGES[currentPage - 1];
+  document.title = `Aziz Cafe — ${p.n}. ${p.title}`;
+  document.getElementById("hero-title").textContent = `Sahifa ${p.n}/50 — ${p.title}`;
+  document.getElementById("hero-cat").textContent = p.cat;
+  document.getElementById("hero-url").textContent = `#/page/${p.n}`;
+  document.getElementById("hero-meta1").textContent = p.meta1;
+  document.getElementById("hero-meta2").textContent = p.meta2;
+  document.getElementById("page-title").textContent = `${p.n}. ${p.title}`;
+  document.getElementById("page-desc").textContent = p.desc;
+  document.getElementById("page-jump").value = String(p.n);
+  document.getElementById("prev-page").disabled = p.n <= 1;
+  document.getElementById("next-page").disabled = p.n >= 50;
+}
+
+function changeQty(name, price, delta) {
+  const next = (cart.get(name)?.qty || 0) + delta;
+  if (next <= 0) cart.delete(name); else cart.set(name, {price, qty: next});
+  saveCart();
+  renderMenu();
+  renderCart();
+}
+
+function renderMenu() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const items = M[currentTab].filter(([n]) => n.toLowerCase().includes(q));
+  document.getElementById("menu-list").innerHTML = items.map(([n,p]) => {
+    const qty = cart.get(n)?.qty || 0;
+    const ctrl = qty > 0
+      ? `<div class="qty-ctrl"><button type="button" data-act="dec" data-n="${n}" data-p="${p}">−</button><span>${qty}</span><button type="button" data-act="inc" data-n="${n}" data-p="${p}">+</button></div>`
+      : `<button type="button" data-act="inc" data-n="${n}" data-p="${p}">+ Qo‘shish</button>`;
+    return `<li><div><strong>${n}</strong><div style="color:var(--muted);font-size:.9rem">${fmt(p)}</div></div>${ctrl}</li>`;
+  }).join("") || `<li><span>Mos natija topilmadi</span></li>`;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === currentTab)));
+}
+
+function renderCart() {
+  let count = 0, sum = 0, rows = [];
+  for (const [n, {price, qty}] of cart.entries()) {
+    count += qty; sum += price * qty;
+    rows.push(`<li><div><strong>${n}</strong><div style="color:var(--muted);font-size:.86rem">${fmt(price*qty)}</div></div><div class="qty-ctrl"><button type="button" data-act="dec" data-n="${n}" data-p="${price}">−</button><span>${qty}</span><button type="button" data-act="inc" data-n="${n}" data-p="${price}">+</button></div></li>`);
+  }
+  document.getElementById("cart-list").innerHTML = rows.join("") || `<li style="color:var(--muted)">Savatcha bo‘sh</li>`;
+  const text = sum ? fmt(sum) : "0 so‘m";
+  document.getElementById("cart-total").textContent = text;
+  document.getElementById("bar-count").textContent = `${count} ta`;
+  document.getElementById("bar-total").textContent = text;
+  document.getElementById("cart-bar").classList.toggle("hidden", count === 0);
+}
+
+function renderPagesIndex() {
+  const cats = ["Barchasi", ...new Set(PAGES.map(p => p.cat))];
+  document.getElementById("cat-filters").innerHTML = cats.map(c =>
+    `<button type="button" class="theme-btn" style="color:var(--ink);border-color:var(--line);background:${c===currentCat?'var(--sun)':'transparent'}" data-cat="${c}">${c}</button>`
+  ).join("");
+  const list = PAGES.filter(p => currentCat === "Barchasi" || p.cat === currentCat);
+  document.getElementById("pages-index").innerHTML = list.map(p =>
+    `<a class="page-link ${p.n===currentPage?'active':''}" href="#/page/${p.n}"><small>#${p.n} · ${p.cat}</small><span>${p.title}</span></a>`
+  ).join("");
+}
+
+const jump = document.getElementById("page-jump");
+jump.innerHTML = PAGES.map(p => `<option value="${p.n}">Sahifa ${p.n} — ${p.title}</option>`).join("");
+jump.addEventListener("change", () => goPage(Number(jump.value)));
+document.getElementById("prev-page").addEventListener("click", () => goPage(currentPage - 1));
+document.getElementById("next-page").addEventListener("click", () => goPage(currentPage + 1));
+
+document.getElementById("tabs").innerHTML = Object.entries(TAB_LABELS).map(([k,v]) =>
+  `<button type="button" data-k="${k}" aria-pressed="${k===currentTab}">${v}</button>`
+).join("");
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  currentTab = b.dataset.k; renderMenu();
+});
+document.getElementById("search").addEventListener("input", renderMenu);
+
+function onQtyClick(e) {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  changeQty(b.dataset.n, Number(b.dataset.p), b.dataset.act === "inc" ? 1 : -1);
+}
+document.getElementById("menu-list").addEventListener("click", onQtyClick);
+document.getElementById("cart-list").addEventListener("click", onQtyClick);
+
+document.getElementById("cat-filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]"); if (!b) return;
+  currentCat = b.dataset.cat; renderPagesIndex();
+});
+
+function openOverlay(title, text) {
+  document.getElementById("ov-title").textContent = title;
+  document.getElementById("ov-text").textContent = text;
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("ov-close").focus();
+}
+function closeOverlay() { document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("ov-close").addEventListener("click", closeOverlay);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
+
+document.getElementById("clear-cart").addEventListener("click", () => {
+  cart.clear(); saveCart(); renderMenu(); renderCart();
+  document.getElementById("status").textContent = "Savatcha tozalandi.";
+});
+
+document.getElementById("order-btn").addEventListener("click", () => {
+  if (!cart.size) { document.getElementById("status").textContent = "Avval mahsulot qo‘shing."; return; }
+  const stol = document.getElementById("stol").value;
+  const izoh = document.getElementById("izoh").value.trim();
+  const items = [...cart.entries()].map(([n,v]) => `${n} (${v.qty})`).join(", ");
+  let sum = 0; for (const v of cart.values()) sum += v.price * v.qty;
+  const msg = `${stol} (Sahifa #${currentPage}): ${items}. Jami: ${fmt(sum)}${izoh ? ` · Izoh: ${izoh}` : ""}.`;
+  addLog(`Buyurtma: ${stol} (${fmt(sum)})`);
+  document.getElementById("status").textContent = "Buyurtma tarixga yozildi.";
+  openOverlay("Buyurtma qabul qilindi!", msg);
+});
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const stol = document.getElementById("stol").value;
+  const izoh = document.getElementById("izoh").value.trim();
+  const msg = `Assalomu alaykum! ${stol} uchun xodim yo‘lga chiqdi${izoh ? ` · Izoh: ${izoh}` : ""}.`;
+  addLog(`Ofitsiant chaqiruvi: ${stol}`);
+  document.getElementById("status").textContent = "Ofitsiant chaqirildi.";
+  openOverlay("Ofitsiant chaqirildi", msg);
+});
+
+const savedTheme = localStorage.getItem("aziz_theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("aziz_theme", next);
+});
+
+window.addEventListener("hashchange", () => { currentPage = getPageFromHash(); renderPageMeta(); renderPagesIndex(); });
+currentPage = getPageFromHash();
+renderPageMeta();
+renderMenu();
+renderCart();
+renderLogs();
+renderPagesIndex();
+</script>
+</body>
+</html>
